@@ -39,16 +39,21 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
     static let shared = NotificationManager()
     
     @Published var isAuthorized = false
-    @Published var selectedTab: Timeframe = .week
+    @Published var selectedTab: Timeframe = .today
+    @Published var lastLoggedChangeToken = UUID()
     
     let exercises = ["Pushups", "Squats", "Sit-ups"]
     let workoutCategoryID = "WORKOUT_PROMPT_CATEGORY"
     let summaryCategoryID = "NIGHTLY_SUMMARY_CATEGORY"
     let doneActionID = "DONE_ACTION"
+    let skipActionID = "SKIP_ACTION"
+    
+    private let loggedIDsKey = "LoggedNotificationIdentifiers"
     
     override private init() {
         super.init()
-        UNUserNotificationCenter.current().delegate = self
+        let center = UNUserNotificationCenter.current()
+        center.delegate = self
         registerCategories()
     }
     
@@ -58,24 +63,30 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
             Task { @MainActor in
                 self.isAuthorized = granted
                 if granted {
-                    self.scheduleRollingPrompts()
-                    self.updateTonightSummaryNotification()
+                    await self.scheduleRollingPromptsAsync()
+                    await self.updateTonightSummaryNotificationAsync()
                 }
             }
         }
     }
     
     private func registerCategories() {
-        // Empty options [] allows logging directly from Apple Watch in the background without opening the app
+        // Empty options [] allows logging directly from Apple Watch or iPhone lock screen in the background
         let doneAction = UNNotificationAction(
             identifier: doneActionID,
             title: "Done",
             options: []
         )
         
+        let skipAction = UNNotificationAction(
+            identifier: skipActionID,
+            title: "Skip",
+            options: []
+        )
+        
         let workoutCategory = UNNotificationCategory(
             identifier: workoutCategoryID,
-            actions: [doneAction],
+            actions: [doneAction, skipAction],
             intentIdentifiers: [],
             options: []
         )
@@ -92,22 +103,20 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
     
     /// Schedules 4 days of hourly notifications (8 AM - 8 PM) to stay safely under the 64-notification iOS limit.
     func scheduleRollingPrompts() {
-        let center = UNUserNotificationCenter.current()
-        
-        // Remove previously scheduled workout prompts before refreshing the 4-day rolling window
-        center.getPendingNotificationRequests { requests in
-            let idsToRemove = requests
-                .map(\.identifier)
-                .filter { $0.hasPrefix("workout-") || $0.hasPrefix("summary-future-") }
-            UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: idsToRemove)
-            
-            Task { @MainActor in
-                self.enqueueFourDaySchedule()
-            }
+        Task { @MainActor in
+            await scheduleRollingPromptsAsync()
         }
     }
     
-    private func enqueueFourDaySchedule() {
+    func scheduleRollingPromptsAsync() async {
+        let center = UNUserNotificationCenter.current()
+        let requests = await center.pendingNotificationRequests()
+        let existingIDs = Set(requests.map(\.identifier))
+        
+        await enqueueFourDaySchedule(existingIDs: existingIDs)
+    }
+    
+    private func enqueueFourDaySchedule(existingIDs: Set<String>) async {
         let center = UNUserNotificationCenter.current()
         let calendar = Calendar.current
         let now = Date.now
@@ -120,6 +129,13 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
             
             // Schedule hourly prompts from 8:00 AM (8) to 8:00 PM (20)
             for hour in 8...20 {
+                let id = "workout-\(year)-\(month)-\(day)-\(hour)"
+                
+                // Keep existing scheduled notifications intact and don't re-schedule an hour already logged
+                if existingIDs.contains(id) || hasAlreadyLogged(notificationID: id) {
+                    continue
+                }
+                
                 let randomMinute = Int.random(in: 0...15) // Fires between :00 and :15 of each hour
                 
                 var components = DateComponents()
@@ -136,7 +152,7 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
                 
                 let content = UNMutableNotificationContent()
                 content.title = "Hourly Movement"
-                content.body = "Time for \(reps) \(exercise)! Tap Done when finished."
+                content.body = "Time for \(reps) \(exercise)! Tap notification or Done when finished."
                 content.sound = .default
                 content.categoryIdentifier = workoutCategoryID
                 content.userInfo = [
@@ -145,13 +161,17 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
                 ]
                 
                 let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
-                let id = "workout-\(year)-\(month)-\(day)-\(hour)"
                 let request = UNNotificationRequest(identifier: id, content: content, trigger: trigger)
-                center.add(request)
+                try? await center.add(request)
             }
             
             // Schedule placeholder nightly summaries for future days (days 1..3) at 8:30 PM
             if dayOffset > 0 {
+                let id = "summary-future-\(year)-\(month)-\(day)"
+                if existingIDs.contains(id) {
+                    continue
+                }
+                
                 var summaryComp = DateComponents()
                 summaryComp.year = year
                 summaryComp.month = month
@@ -166,14 +186,19 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
                 content.categoryIdentifier = summaryCategoryID
                 
                 let trigger = UNCalendarNotificationTrigger(dateMatching: summaryComp, repeats: false)
-                let id = "summary-future-\(year)-\(month)-\(day)"
-                center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+                try? await center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
             }
         }
     }
     
     /// Dynamically overwrites tonight's 8:30 PM summary notification with today's exact reps.
     func updateTonightSummaryNotification() {
+        Task { @MainActor in
+            await updateTonightSummaryNotificationAsync()
+        }
+    }
+    
+    func updateTonightSummaryNotificationAsync() async {
         let context = SharedDatabase.container.mainContext
         let calendar = Calendar.current
         let startOfDay = calendar.startOfDay(for: .now)
@@ -214,24 +239,40 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
         let request = UNNotificationRequest(identifier: "tonight-summary", content: content, trigger: trigger)
         
         // Adding a request with the same identifier replaces the existing pending notification
-        UNUserNotificationCenter.current().add(request)
+        try? await UNUserNotificationCenter.current().add(request)
     }
     
-    /// Fires a test notification in 5 seconds so you can test the Apple Watch "Done" button right away.
+    /// Fires a test notification in 5 seconds so you can test the iPhone or Apple Watch notification right away.
     func sendFiveSecondTestPrompt() {
         let exercise = exercises.randomElement() ?? "Pushups"
         let reps = Int.random(in: 5...10)
         
         let content = UNMutableNotificationContent()
         content.title = "Test Hourly Movement"
-        content.body = "Do \(reps) \(exercise)! (Lock iPhone now so this routes to your Watch)"
+        content.body = "Do \(reps) \(exercise)! Tap notification or Done to log."
         content.sound = .default
         content.categoryIdentifier = workoutCategoryID
         content.userInfo = ["exercise": exercise, "reps": reps]
         
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 5, repeats: false)
-        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
+        let request = UNNotificationRequest(identifier: "test-\(UUID().uuidString)", content: content, trigger: trigger)
         UNUserNotificationCenter.current().add(request)
+    }
+    
+    private func hasAlreadyLogged(notificationID: String) -> Bool {
+        let logged = UserDefaults.standard.stringArray(forKey: loggedIDsKey) ?? []
+        return logged.contains(notificationID)
+    }
+    
+    private func markAsLogged(notificationID: String) {
+        var logged = UserDefaults.standard.stringArray(forKey: loggedIDsKey) ?? []
+        if !logged.contains(notificationID) {
+            logged.append(notificationID)
+            if logged.count > 200 {
+                logged.removeFirst(logged.count - 200)
+            }
+            UserDefaults.standard.set(logged, forKey: loggedIDsKey)
+        }
     }
     
     // MARK: UNUserNotificationCenterDelegate
@@ -248,24 +289,41 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
         didReceive response: UNNotificationResponse,
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
-        let userInfo = response.notification.request.content.userInfo
+        let request = response.notification.request
+        let notificationID = request.identifier
+        let userInfo = request.content.userInfo
         let actionID = response.actionIdentifier
-        let categoryID = response.notification.request.content.categoryIdentifier
+        let categoryID = request.content.categoryIdentifier
         
         let exercise = userInfo["exercise"] as? String
-        let reps = userInfo["reps"] as? Int
+        let reps = (userInfo["reps"] as? Int) ?? (userInfo["reps"] as? NSNumber)?.intValue
         
         Task { @MainActor in
-            if actionID == self.doneActionID, let exercise, let reps {
-                let context = SharedDatabase.container.mainContext
-                let newLog = WorkoutLog(exercise: exercise, reps: reps, timestamp: .now)
-                context.insert(newLog)
-                try? context.save()
+            // Record the workout whether the user tapped the "Done" action button (Watch / long-press on iPhone)
+            // OR tapped the workout notification banner directly on iPhone (UNNotificationDefaultActionIdentifier).
+            let isWorkoutCompletion = (actionID == self.doneActionID) ||
+                (categoryID == self.workoutCategoryID && actionID == UNNotificationDefaultActionIdentifier)
+            
+            if isWorkoutCompletion, let exercise, let reps {
+                if !self.hasAlreadyLogged(notificationID: notificationID) {
+                    self.markAsLogged(notificationID: notificationID)
+                    
+                    let context = SharedDatabase.container.mainContext
+                    let newLog = WorkoutLog(exercise: exercise, reps: reps, timestamp: .now)
+                    context.insert(newLog)
+                    try? context.save()
+                    
+                    self.lastLoggedChangeToken = UUID()
+                }
                 
-                self.updateTonightSummaryNotification()
-                self.scheduleRollingPrompts()
-            } else if categoryID == self.summaryCategoryID || actionID == UNNotificationDefaultActionIdentifier {
-                // When tapping the nightly summary notification, open the Weekly/Monthly dashboard
+                if actionID == UNNotificationDefaultActionIdentifier {
+                    self.selectedTab = .today
+                }
+                
+                await self.updateTonightSummaryNotificationAsync()
+                await self.scheduleRollingPromptsAsync()
+            } else if categoryID == self.summaryCategoryID {
+                // When tapping the nightly summary notification, open the Weekly dashboard
                 self.selectedTab = .week
             }
             completionHandler()
@@ -291,6 +349,7 @@ struct ContentView: View {
     @StateObject private var notifier = NotificationManager.shared
     
     private var filteredLogs: [WorkoutLog] {
+        _ = notifier.lastLoggedChangeToken
         let calendar = Calendar.current
         let now = Date.now
         return allLogs.filter { log in
@@ -425,8 +484,6 @@ struct ContentView: View {
             .navigationTitle("Hourly Reps")
             .onAppear {
                 notifier.requestAuthorization()
-                notifier.scheduleRollingPrompts()
-                notifier.updateTonightSummaryNotification()
             }
         }
     }
@@ -436,6 +493,12 @@ struct ContentView: View {
 // MARK: - 6. App Entry Point
 @main
 struct HourlyFitnessApp: App {
+    init() {
+        // Ensure UNUserNotificationCenter.current().delegate is registered immediately at launch
+        // (including background or cold launches triggered by tapping a notification).
+        _ = NotificationManager.shared
+    }
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
