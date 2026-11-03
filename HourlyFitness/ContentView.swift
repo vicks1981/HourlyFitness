@@ -41,20 +41,60 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
     @Published var isAuthorized = false
     @Published var selectedTab: Timeframe = .today
     @Published var lastLoggedChangeToken = UUID()
+    @Published var enabledExercises: Set<String> = []
     
-    let exercises = ["Pushups", "Squats", "Sit-ups"]
+    let exercises = ["Pushups", "Squats", "Sit-ups", "Burpees", "Jumping Jacks"]
     let workoutCategoryID = "WORKOUT_PROMPT_CATEGORY"
     let summaryCategoryID = "NIGHTLY_SUMMARY_CATEGORY"
     let doneActionID = "DONE_ACTION"
     let skipActionID = "SKIP_ACTION"
     
     private let loggedIDsKey = "LoggedNotificationIdentifiers"
+    private let enabledExercisesKey = "EnabledNotificationExercises"
+    private var needsInitialReschedule = false
+    
+    /// Ordered list of exercises currently enabled for hourly notifications.
+    var activeExercises: [String] {
+        let filtered = exercises.filter { enabledExercises.contains($0) }
+        return filtered.isEmpty ? exercises : filtered
+    }
     
     override private init() {
         super.init()
+        loadEnabledExercises()
         let center = UNUserNotificationCenter.current()
         center.delegate = self
         registerCategories()
+    }
+    
+    private func loadEnabledExercises() {
+        if let saved = UserDefaults.standard.stringArray(forKey: enabledExercisesKey) {
+            let valid = Set(saved).intersection(exercises)
+            enabledExercises = valid.isEmpty ? Set(exercises) : valid
+        } else {
+            enabledExercises = Set(exercises)
+            UserDefaults.standard.set(exercises, forKey: enabledExercisesKey)
+            needsInitialReschedule = true
+        }
+    }
+    
+    func isExerciseEnabled(_ exercise: String) -> Bool {
+        enabledExercises.contains(exercise)
+    }
+    
+    func toggleExercise(_ exercise: String) {
+        if enabledExercises.contains(exercise) {
+            // Keep at least one exercise enabled so notifications always have a valid choice
+            guard enabledExercises.count > 1 else { return }
+            enabledExercises.remove(exercise)
+        } else {
+            enabledExercises.insert(exercise)
+        }
+        let ordered = exercises.filter { enabledExercises.contains($0) }
+        UserDefaults.standard.set(ordered, forKey: enabledExercisesKey)
+        
+        // Immediately rebuild pending workout prompts so they only use the newly selected exercises
+        scheduleRollingPrompts(forceReschedule: true)
     }
     
     func requestAuthorization() {
@@ -63,7 +103,9 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
             Task { @MainActor in
                 self.isAuthorized = granted
                 if granted {
-                    await self.scheduleRollingPromptsAsync()
+                    let force = self.needsInitialReschedule
+                    self.needsInitialReschedule = false
+                    await self.scheduleRollingPromptsAsync(forceReschedule: force)
                     await self.updateTonightSummaryNotificationAsync()
                 }
             }
@@ -102,24 +144,35 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
     }
     
     /// Schedules 4 days of hourly notifications (8 AM - 8 PM) to stay safely under the 64-notification iOS limit.
-    func scheduleRollingPrompts() {
+    func scheduleRollingPrompts(forceReschedule: Bool = false) {
         Task { @MainActor in
-            await scheduleRollingPromptsAsync()
+            await scheduleRollingPromptsAsync(forceReschedule: forceReschedule)
         }
     }
     
-    func scheduleRollingPromptsAsync() async {
+    func scheduleRollingPromptsAsync(forceReschedule: Bool = false) async {
         let center = UNUserNotificationCenter.current()
         let requests = await center.pendingNotificationRequests()
-        let existingIDs = Set(requests.map(\.identifier))
         
-        await enqueueFourDaySchedule(existingIDs: existingIDs)
+        if forceReschedule {
+            let workoutIDs = requests
+                .map(\.identifier)
+                .filter { $0.hasPrefix("workout-") }
+            center.removePendingNotificationRequests(withIdentifiers: workoutIDs)
+            
+            let remainingIDs = Set(requests.map(\.identifier)).subtracting(workoutIDs)
+            await enqueueFourDaySchedule(existingIDs: remainingIDs)
+        } else {
+            let existingIDs = Set(requests.map(\.identifier))
+            await enqueueFourDaySchedule(existingIDs: existingIDs)
+        }
     }
     
     private func enqueueFourDaySchedule(existingIDs: Set<String>) async {
         let center = UNUserNotificationCenter.current()
         let calendar = Calendar.current
         let now = Date.now
+        let pool = activeExercises
         
         for dayOffset in 0..<4 {
             guard let targetDate = calendar.date(byAdding: .day, value: dayOffset, to: now) else { continue }
@@ -147,7 +200,7 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
                 
                 guard let fireDate = calendar.date(from: components), fireDate > now else { continue }
                 
-                let exercise = exercises.randomElement() ?? "Pushups"
+                let exercise = pool.randomElement() ?? "Pushups"
                 let reps = Int.random(in: 5...10)
                 
                 let content = UNMutableNotificationContent()
@@ -244,7 +297,7 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
     
     /// Fires a test notification in 5 seconds so you can test the iPhone or Apple Watch notification right away.
     func sendFiveSecondTestPrompt() {
-        let exercise = exercises.randomElement() ?? "Pushups"
+        let exercise = activeExercises.randomElement() ?? "Pushups"
         let reps = Int.random(in: 5...10)
         
         let content = UNMutableNotificationContent()
@@ -348,6 +401,12 @@ struct ContentView: View {
     @Query(sort: \WorkoutLog.timestamp, order: .reverse) private var allLogs: [WorkoutLog]
     @StateObject private var notifier = NotificationManager.shared
     
+    private let summaryColumns = [
+        GridItem(.flexible(), spacing: 10),
+        GridItem(.flexible(), spacing: 10),
+        GridItem(.flexible(), spacing: 10)
+    ]
+    
     private var filteredLogs: [WorkoutLog] {
         _ = notifier.lastLoggedChangeToken
         let calendar = Calendar.current
@@ -389,18 +448,22 @@ struct ContentView: View {
                 
                 // Totals Summary Cards
                 Section("\(notifier.selectedTab.rawValue) Totals") {
-                    HStack(spacing: 12) {
+                    LazyVGrid(columns: summaryColumns, spacing: 10) {
                         ForEach(notifier.exercises, id: \.self) { exercise in
                             VStack(spacing: 6) {
                                 Text("\(totalReps(for: exercise))")
-                                    .font(.title.bold())
+                                    .font(.title2.bold())
                                     .foregroundStyle(.blue)
                                 Text(exercise)
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
+                                    .multilineTextAlignment(.center)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.8)
                             }
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 12)
+                            .padding(.horizontal, 6)
                             .background(Color(.secondarySystemGroupedBackground))
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                         }
@@ -425,8 +488,39 @@ struct ContentView: View {
                             }
                         }
                     }
-                    .frame(height: 180)
+                    .frame(height: 190)
                     .padding(.vertical, 8)
+                }
+                
+                // Notification Exercise Checkboxes
+                Section {
+                    ForEach(notifier.exercises, id: \.self) { exercise in
+                        let isSelected = notifier.isExerciseEnabled(exercise)
+                        let isLastSelected = isSelected && notifier.enabledExercises.count == 1
+                        
+                        Button {
+                            notifier.toggleExercise(exercise)
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: isSelected ? "checkmark.square.fill" : "square")
+                                    .font(.title3)
+                                    .foregroundStyle(isSelected ? .blue : .secondary)
+                                
+                                Text(exercise)
+                                    .foregroundStyle(.primary)
+                                
+                                Spacer()
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(isLastSelected)
+                        .opacity(isLastSelected ? 0.6 : 1.0)
+                    }
+                } header: {
+                    Text("Notification Exercises")
+                } footer: {
+                    Text("Select which exercises are included in your hourly notifications (at least one required).")
                 }
                 
                 // Quick Actions & Watch Test
