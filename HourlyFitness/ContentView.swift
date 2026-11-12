@@ -76,6 +76,11 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
             UserDefaults.standard.set(exercises, forKey: enabledExercisesKey)
             needsInitialReschedule = true
         }
+        
+        if !UserDefaults.standard.bool(forKey: "NotificationIconRefreshV2") {
+            UserDefaults.standard.set(true, forKey: "NotificationIconRefreshV2")
+            needsInitialReschedule = true
+        }
     }
     
     func isExerciseEnabled(_ exercise: String) -> Bool {
