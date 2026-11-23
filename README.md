@@ -1,14 +1,18 @@
 # HourlyFitness
 
-An iOS 17+ SwiftUI & SwiftData application that schedules hourly movement prompts (Pushups, Squats, Sit-ups, Burpees, Jumping Jacks) from 8:00 AM to 8:00 PM with interactive Apple Watch & iPhone notification logging, customizable exercise checkboxes, and a Swift Charts dashboard.
+An iOS 17+ SwiftUI & SwiftData application that schedules hourly movement prompts (Pushups, Squats, Sit-ups, Burpees, Jumping Jacks) with interactive Apple Watch & iPhone notification logging, customizable exercise checkboxes, configurable rep ranges and active hours, daily streak & goal tracking, and a Swift Charts dashboard.
 
 ## Features
 
-- **Hourly Exercise Prompts (8:00 AM – 8:00 PM)**: Schedules a 4-day rolling window of randomized movement notifications (5–10 reps of Pushups, Squats, Sit-ups, Burpees, or Jumping Jacks firing between `:00` and `:15` of each hour).
-- **Customizable Notification Exercises**: Toggle checkboxes in the app to choose which of the 5 exercises are included in your hourly notifications.
+- **Hourly Exercise Prompts**: Schedules a 4-day rolling window of randomized movement notifications firing between `:00` and `:15` of each active hour (default 8:00 AM – 8:00 PM, configurable from 5:00 AM – 10:00 PM).
+- **Customizable Exercises, Rep Ranges & Active Hours**:
+  - Toggle checkboxes for **Pushups**, **Squats**, **Sit-ups**, **Burpees**, and **Jumping Jacks**.
+  - Configure your min/max reps per prompt (default 5–10), active hours window, and daily rep goal, or pause prompts for the rest of today.
 - **Apple Watch & iPhone Interactive Logging**: Tapping **Done** on a paired Apple Watch (or tapping the notification banner / **Done** action on iPhone) logs the set directly to SwiftData.
-- **Dynamic Nightly Summary (8:30 PM)**: Automatically recalculates today's totals whenever a set is logged or deleted and updates the pending 8:30 PM summary notification.
-- **Swift Charts Dashboard**: Filter by **Today**, **This Week**, or **This Month**, view total cards and per-exercise bar charts, trigger a 5-second Watch test alert, or log sets manually.
+- **Upcoming Prompt Preview**: View your next scheduled notification (exercise, reps, and fire time) and total queued notifications right from the dashboard.
+- **Daily Goal Progress & Streak Counter**: Track your daily rep target progress bar and consecutive active day streak.
+- **Dynamic Nightly Summary (8:30 PM)**: Automatically recalculates today's totals whenever a set is logged or deleted and updates tonight's 8:30 PM summary notification (`summary-YYYY-M-D`).
+- **Swift Charts Dashboard**: Filter by **Today**, **This Week** (7 days), or **This Month** (30 days), switch between **By Exercise** and **Daily Trend** charts, tap any exercise card to log a custom set, or trigger a 5-second Watch test alert.
 
 ## Requirements
 
