@@ -104,6 +104,7 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
     let workoutCategoryID = "WORKOUT_PROMPT_CATEGORY"
     let summaryCategoryID = "NIGHTLY_SUMMARY_CATEGORY"
     let doneActionID = "DONE_ACTION"
+    let rollAgainActionID = "ROLL_AGAIN_ACTION"
     let skipActionID = "SKIP_ACTION"
     
     private let loggedIDsKey = "LoggedNotificationIdentifiers"
@@ -271,6 +272,12 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
             options: []
         )
         
+        let rollAgainAction = UNNotificationAction(
+            identifier: rollAgainActionID,
+            title: "Roll Again",
+            options: []
+        )
+        
         let skipAction = UNNotificationAction(
             identifier: skipActionID,
             title: "Skip",
@@ -279,7 +286,7 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
         
         let workoutCategory = UNNotificationCategory(
             identifier: workoutCategoryID,
-            actions: [doneAction, skipAction],
+            actions: [doneAction, rollAgainAction, skipAction],
             intentIdentifiers: [],
             options: []
         )
@@ -550,6 +557,30 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
         }
     }
     
+    /// Immediately schedules a replacement prompt (firing in 1s) with a different exercise from `activeExercises`.
+    func sendReRolledPromptAsync(excluding currentExercise: String?) async {
+        let pool = activeExercises
+        let alternatives = pool.filter { $0 != currentExercise }
+        let newExercise = (alternatives.isEmpty ? pool : alternatives).randomElement() ?? "Pushups"
+        let lowerReps = min(minReps, maxReps)
+        let upperReps = max(minReps, maxReps)
+        let newReps = Int.random(in: lowerReps...upperReps)
+        
+        let content = UNMutableNotificationContent()
+        content.title = "Hourly Movement (Re-Rolled)"
+        content.body = "Time for \(newReps) \(newExercise)! Tap notification or Done when finished."
+        content.sound = .default
+        content.categoryIdentifier = workoutCategoryID
+        content.userInfo = [
+            "exercise": newExercise,
+            "reps": newReps
+        ]
+        
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)
+        let request = UNNotificationRequest(identifier: "reroll-\(UUID().uuidString)", content: content, trigger: trigger)
+        try? await UNUserNotificationCenter.current().add(request)
+    }
+    
     private func hasAlreadyLogged(notificationID: String) -> Bool {
         let logged = UserDefaults.standard.stringArray(forKey: loggedIDsKey) ?? []
         return logged.contains(notificationID)
@@ -611,6 +642,9 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
                 
                 await self.updateTonightSummaryNotificationAsync()
                 await self.scheduleRollingPromptsAsync()
+            } else if actionID == self.rollAgainActionID {
+                await self.sendReRolledPromptAsync(excluding: exercise)
+                await self.refreshUpcomingPromptPreview()
             } else if categoryID == self.summaryCategoryID {
                 self.selectedTab = .week
             } else if actionID == self.skipActionID {

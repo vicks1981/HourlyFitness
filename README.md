@@ -8,7 +8,9 @@ An iOS 17+ SwiftUI & SwiftData application that schedules hourly movement prompt
 - **Customizable Exercises, Rep Ranges & Active Hours**:
   - Toggle checkboxes for **Pushups**, **Squats**, **Sit-ups**, **Burpees**, and **Jumping Jacks**.
   - Configure your min/max reps per prompt (default 5–10), active hours window, and daily rep goal, or pause prompts for the rest of today.
-- **Apple Watch & iPhone Interactive Logging**: Tapping **Done** on a paired Apple Watch (or tapping the notification banner / **Done** action on iPhone) logs the set directly to SwiftData.
+- **Apple Watch & iPhone Interactive Logging + Roll Again**:
+  - Tapping **Done** on a paired Apple Watch (or tapping the notification banner / **Done** action on iPhone) logs the set directly to SwiftData.
+  - Tapping **Roll Again** on the notification picks a different active exercise and immediately sends a new prompt.
 - **Upcoming Prompt Preview**: View your next scheduled notification (exercise, reps, and fire time) and total queued notifications right from the dashboard.
 - **Daily Goal Progress & Streak Counter**: Track your daily rep target progress bar and consecutive active day streak.
 - **Dynamic Nightly Summary (8:30 PM)**: Automatically recalculates today's totals whenever a set is logged or deleted and updates tonight's 8:30 PM summary notification (`summary-YYYY-M-D`).
