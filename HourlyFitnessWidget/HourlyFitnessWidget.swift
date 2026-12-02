@@ -244,36 +244,57 @@ struct HourlyFitnessWidgetEntryView: View {
     }
 
     private var circularLockView: some View {
-        Gauge(value: entry.progress) {
-            Image(systemName: "flame.fill")
-        } currentValueLabel: {
-            Text("\(entry.snapshot.todaysReps)")
-                .font(.system(.caption, design: .rounded).bold())
-                .monospacedDigit()
+        ZStack {
+            AccessoryWidgetBackground()
+            Gauge(value: entry.progress) {
+                Image(systemName: "flame.fill")
+            } currentValueLabel: {
+                Text("\(entry.snapshot.todaysReps)")
+                    .font(.system(.title3, design: .rounded).bold())
+                    .minimumScaleFactor(0.6)
+                    .monospacedDigit()
+            }
+            .gaugeStyle(.accessoryCircularCapacity)
+            .widgetAccentable()
         }
-        .gaugeStyle(.accessoryCircular)
         .containerBackground(.clear, for: .widget)
     }
 
     private var rectangularLockView: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack(spacing: 4) {
-                Image(systemName: "figure.strengthtraining.traditional")
-                    .font(.caption2)
-                Text("HourlyFitness · \(entry.snapshot.streakDays)d")
-                    .font(.caption2.bold())
+        ZStack {
+            AccessoryWidgetBackground()
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: 4) {
+                    Image(systemName: "figure.strengthtraining.traditional")
+                        .font(.caption.bold())
+                    Text("\(entry.snapshot.todaysReps)/\(entry.snapshot.dailyGoal) reps")
+                        .font(.caption.bold())
+                        .monospacedDigit()
+                    Spacer(minLength: 2)
+                    Label("\(entry.snapshot.streakDays)d", systemImage: "flame.fill")
+                        .font(.caption2.bold())
+                        .labelStyle(.titleAndIcon)
+                        .monospacedDigit()
+                }
+                .widgetAccentable()
+
+                ProgressView(value: entry.progress)
+                    .progressViewStyle(.linear)
+
+                if let ex = entry.snapshot.nextExercise, let reps = entry.snapshot.nextReps {
+                    Text("Next: \(reps) \(ex)")
+                        .font(.caption.weight(.semibold))
+                        .lineLimit(1)
+                } else {
+                    Text(entry.goalMet ? "Daily Goal Met!" : "HourlyFitness")
+                        .font(.caption.weight(.semibold))
+                        .lineLimit(1)
+                }
             }
-            if let ex = entry.snapshot.nextExercise, let reps = entry.snapshot.nextReps {
-                Text("Next: \(reps) \(ex)")
-                    .font(.caption.bold())
-                    .lineLimit(1)
-            }
-            Text("Today: \(entry.snapshot.todaysReps)/\(entry.snapshot.dailyGoal) reps")
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-                .monospacedDigit()
+            .padding(.horizontal, 8)
+            .padding(.vertical, 5)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
         .containerBackground(.clear, for: .widget)
     }
 
@@ -282,6 +303,7 @@ struct HourlyFitnessWidgetEntryView: View {
             "\(entry.snapshot.todaysReps)/\(entry.snapshot.dailyGoal) reps · \(entry.snapshot.streakDays)d",
             systemImage: "flame.fill"
         )
+        .containerBackground(.clear, for: .widget)
     }
 }
 
