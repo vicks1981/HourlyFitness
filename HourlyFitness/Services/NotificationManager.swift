@@ -1,6 +1,7 @@
 import SwiftUI
 import SwiftData
 import UserNotifications
+import WidgetKit
 
 @MainActor
 final class NotificationManager: NSObject, ObservableObject, UNUserNotificationCenterDelegate {
@@ -429,6 +430,7 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
         )
         if let encoded = try? JSONEncoder().encode(snapshot) {
             SharedDatabase.sharedDefaults.set(encoded, forKey: WidgetSnapshot.storageKey)
+            WidgetCenter.shared.reloadAllTimelines()
         }
     }
 

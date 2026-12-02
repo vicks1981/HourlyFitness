@@ -30,6 +30,7 @@ flowchart LR
 - `HourlyFitness/Services/` — `PromptSchedulerLogic.swift`, `StreakCalculator.swift`, `NotificationManager.swift`, `HealthKitService.swift`, `StoreManager.swift` (StoreKit 2)
 - `HourlyFitness/Views/` — `DashboardView.swift`, `OnboardingView.swift`, `CustomLogSheet.swift`, `ScheduleSettingsSheet.swift`, `CustomExercisesSheet.swift`, `PaywallView.swift`
 - `HourlyFitness/Resources/` — `HourlyFitness.storekit` (local StoreKit 2 test configuration)
+- `HourlyFitnessWidget/` — `HourlyFitnessWidget.swift` (Home Screen Small & Medium + Lock Screen Circular, Rectangular & Inline widgets powered by App Group `group.com.hourlyfitness.app`)
 - `HourlyFitnessTests/` — `HourlyFitnessTests.swift` (`XCTest` unit suite covering streaks, rolling schedules, weekday filters, Roll Again exclusion, custom exercises, CSV export, and in-memory SwiftData persistence)
 
 ---
