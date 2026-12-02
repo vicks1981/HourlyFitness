@@ -7,18 +7,72 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A10000012B00000100000001 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000022B00000100000001 /* ContentView.swift */; };
 		A10000032B00000100000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000042B00000100000001 /* Assets.xcassets */; };
+		A10001012B00000100000001 /* HourlyFitnessApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10002012B00000100000001 /* HourlyFitnessApp.swift */; };
+		A10001022B00000100000001 /* WorkoutLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10002022B00000100000001 /* WorkoutLog.swift */; };
+		A10001032B00000100000001 /* SharedDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10002032B00000100000001 /* SharedDatabase.swift */; };
+		A10001042B00000100000001 /* CustomExercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10002042B00000100000001 /* CustomExercise.swift */; };
+		A10001052B00000100000001 /* ExerciseCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10002052B00000100000001 /* ExerciseCatalog.swift */; };
+		A10001062B00000100000001 /* DashboardModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10002062B00000100000001 /* DashboardModels.swift */; };
+		A10001072B00000100000001 /* StreakCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10002072B00000100000001 /* StreakCalculator.swift */; };
+		A10001082B00000100000001 /* PromptSchedulerLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10002082B00000100000001 /* PromptSchedulerLogic.swift */; };
+		A10001092B00000100000001 /* HealthKitService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10002092B00000100000001 /* HealthKitService.swift */; };
+		A100010A2B00000100000001 /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100020A2B00000100000001 /* StoreManager.swift */; };
+		A100010B2B00000100000001 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100020B2B00000100000001 /* NotificationManager.swift */; };
+		A100010C2B00000100000001 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100020C2B00000100000001 /* DashboardView.swift */; };
+		A100010D2B00000100000001 /* CustomLogSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100020D2B00000100000001 /* CustomLogSheet.swift */; };
+		A100010E2B00000100000001 /* ScheduleSettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100020E2B00000100000001 /* ScheduleSettingsSheet.swift */; };
+		A100010F2B00000100000001 /* CustomExercisesSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100020F2B00000100000001 /* CustomExercisesSheet.swift */; };
+		A10001102B00000100000001 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10002102B00000100000001 /* OnboardingView.swift */; };
+		A10001112B00000100000001 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10002112B00000100000001 /* PaywallView.swift */; };
+		A10001122B00000100000001 /* HourlyFitnessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10002142B00000100000001 /* HourlyFitnessTests.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		A10005012B00000100000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A100000E2B00000100000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A100000A2B00000100000001;
+			remoteInfo = HourlyFitness;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
-		A10000022B00000100000001 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A10000042B00000100000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A10000052B00000100000001 /* HourlyFitness.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HourlyFitness.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10002012B00000100000001 /* HourlyFitnessApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HourlyFitnessApp.swift; sourceTree = "<group>"; };
+		A10002022B00000100000001 /* WorkoutLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutLog.swift; sourceTree = "<group>"; };
+		A10002032B00000100000001 /* SharedDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedDatabase.swift; sourceTree = "<group>"; };
+		A10002042B00000100000001 /* CustomExercise.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomExercise.swift; sourceTree = "<group>"; };
+		A10002052B00000100000001 /* ExerciseCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseCatalog.swift; sourceTree = "<group>"; };
+		A10002062B00000100000001 /* DashboardModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardModels.swift; sourceTree = "<group>"; };
+		A10002072B00000100000001 /* StreakCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakCalculator.swift; sourceTree = "<group>"; };
+		A10002082B00000100000001 /* PromptSchedulerLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptSchedulerLogic.swift; sourceTree = "<group>"; };
+		A10002092B00000100000001 /* HealthKitService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitService.swift; sourceTree = "<group>"; };
+		A100020A2B00000100000001 /* StoreManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreManager.swift; sourceTree = "<group>"; };
+		A100020B2B00000100000001 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		A100020C2B00000100000001 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		A100020D2B00000100000001 /* CustomLogSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomLogSheet.swift; sourceTree = "<group>"; };
+		A100020E2B00000100000001 /* ScheduleSettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleSettingsSheet.swift; sourceTree = "<group>"; };
+		A100020F2B00000100000001 /* CustomExercisesSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomExercisesSheet.swift; sourceTree = "<group>"; };
+		A10002102B00000100000001 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		A10002112B00000100000001 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		A10002122B00000100000001 /* HourlyFitness.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HourlyFitness.entitlements; sourceTree = "<group>"; };
+		A10002132B00000100000001 /* HourlyFitness.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = HourlyFitness.storekit; sourceTree = "<group>"; };
+		A10002142B00000100000001 /* HourlyFitnessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HourlyFitnessTests.swift; sourceTree = "<group>"; };
+		A10002152B00000100000001 /* HourlyFitnessTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HourlyFitnessTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		A10000062B00000100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10005032B00000100000001 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -32,6 +86,7 @@
 			isa = PBXGroup;
 			children = (
 				A10000082B00000100000001 /* HourlyFitness */,
+				A10003062B00000100000001 /* HourlyFitnessTests */,
 				A10000092B00000100000001 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -39,16 +94,83 @@
 		A10000082B00000100000001 /* HourlyFitness */ = {
 			isa = PBXGroup;
 			children = (
-				A10000022B00000100000001 /* ContentView.swift */,
+				A10003012B00000100000001 /* App */,
+				A10003022B00000100000001 /* Models */,
+				A10003032B00000100000001 /* Services */,
+				A10003042B00000100000001 /* Views */,
+				A10003052B00000100000001 /* Resources */,
+				A10002122B00000100000001 /* HourlyFitness.entitlements */,
 				A10000042B00000100000001 /* Assets.xcassets */,
 			);
 			path = HourlyFitness;
+			sourceTree = "<group>";
+		};
+		A10003012B00000100000001 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A10002012B00000100000001 /* HourlyFitnessApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A10003022B00000100000001 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A10002022B00000100000001 /* WorkoutLog.swift */,
+				A10002032B00000100000001 /* SharedDatabase.swift */,
+				A10002042B00000100000001 /* CustomExercise.swift */,
+				A10002052B00000100000001 /* ExerciseCatalog.swift */,
+				A10002062B00000100000001 /* DashboardModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A10003032B00000100000001 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A10002072B00000100000001 /* StreakCalculator.swift */,
+				A10002082B00000100000001 /* PromptSchedulerLogic.swift */,
+				A10002092B00000100000001 /* HealthKitService.swift */,
+				A100020A2B00000100000001 /* StoreManager.swift */,
+				A100020B2B00000100000001 /* NotificationManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A10003042B00000100000001 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A100020C2B00000100000001 /* DashboardView.swift */,
+				A100020D2B00000100000001 /* CustomLogSheet.swift */,
+				A100020E2B00000100000001 /* ScheduleSettingsSheet.swift */,
+				A100020F2B00000100000001 /* CustomExercisesSheet.swift */,
+				A10002102B00000100000001 /* OnboardingView.swift */,
+				A10002112B00000100000001 /* PaywallView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A10003052B00000100000001 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A10002132B00000100000001 /* HourlyFitness.storekit */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A10003062B00000100000001 /* HourlyFitnessTests */ = {
+			isa = PBXGroup;
+			children = (
+				A10002142B00000100000001 /* HourlyFitnessTests.swift */,
+			);
+			path = HourlyFitnessTests;
 			sourceTree = "<group>";
 		};
 		A10000092B00000100000001 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				A10000052B00000100000001 /* HourlyFitness.app */,
+				A10002152B00000100000001 /* HourlyFitnessTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -73,6 +195,24 @@
 			productReference = A10000052B00000100000001 /* HourlyFitness.app */;
 			productType = "com.apple.product-type.application";
 		};
+		A10005002B00000100000001 /* HourlyFitnessTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10005052B00000100000001 /* Build configuration list for PBXNativeTarget "HourlyFitnessTests" */;
+			buildPhases = (
+				A10005022B00000100000001 /* Sources */,
+				A10005032B00000100000001 /* Frameworks */,
+				A10005042B00000100000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A10005082B00000100000001 /* PBXTargetDependency */,
+			);
+			name = HourlyFitnessTests;
+			productName = HourlyFitnessTests;
+			productReference = A10002152B00000100000001 /* HourlyFitnessTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -85,6 +225,10 @@
 				TargetAttributes = {
 					A100000A2B00000100000001 = {
 						CreatedOnToolsVersion = 15.0;
+					};
+					A10005002B00000100000001 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = A100000A2B00000100000001;
 					};
 				};
 			};
@@ -102,6 +246,7 @@
 			projectRoot = "";
 			targets = (
 				A100000A2B00000100000001 /* HourlyFitness */,
+				A10005002B00000100000001 /* HourlyFitnessTests */,
 			);
 		};
 /* End PBXProject section */
@@ -115,6 +260,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A10005042B00000100000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -122,11 +274,43 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10000012B00000100000001 /* ContentView.swift in Sources */,
+				A10001012B00000100000001 /* HourlyFitnessApp.swift in Sources */,
+				A10001022B00000100000001 /* WorkoutLog.swift in Sources */,
+				A10001032B00000100000001 /* SharedDatabase.swift in Sources */,
+				A10001042B00000100000001 /* CustomExercise.swift in Sources */,
+				A10001052B00000100000001 /* ExerciseCatalog.swift in Sources */,
+				A10001062B00000100000001 /* DashboardModels.swift in Sources */,
+				A10001072B00000100000001 /* StreakCalculator.swift in Sources */,
+				A10001082B00000100000001 /* PromptSchedulerLogic.swift in Sources */,
+				A10001092B00000100000001 /* HealthKitService.swift in Sources */,
+				A100010A2B00000100000001 /* StoreManager.swift in Sources */,
+				A100010B2B00000100000001 /* NotificationManager.swift in Sources */,
+				A100010C2B00000100000001 /* DashboardView.swift in Sources */,
+				A100010D2B00000100000001 /* CustomLogSheet.swift in Sources */,
+				A100010E2B00000100000001 /* ScheduleSettingsSheet.swift in Sources */,
+				A100010F2B00000100000001 /* CustomExercisesSheet.swift in Sources */,
+				A10001102B00000100000001 /* OnboardingView.swift in Sources */,
+				A10001112B00000100000001 /* PaywallView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10005022B00000100000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10001122B00000100000001 /* HourlyFitnessTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A10005082B00000100000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A100000A2B00000100000001 /* HourlyFitness */;
+			targetProxy = A10005012B00000100000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		A10000102B00000100000001 /* Debug */ = {
@@ -258,25 +442,27 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = HourlyFitness/HourlyFitness.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "HourlyFitness reads workout access status when Apple Health sync is enabled.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "HourlyFitness logs your completed micro-workout sets to Apple Health when enabled.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hourlyfitness.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -286,25 +472,63 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = HourlyFitness/HourlyFitness.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "HourlyFitness reads workout access status when Apple Health sync is enabled.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "HourlyFitness logs your completed micro-workout sets to Apple Health when enabled.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hourlyfitness.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A10005062B00000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hourlyfitness.appTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HourlyFitness.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/HourlyFitness";
+			};
+			name = Debug;
+		};
+		A10005072B00000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hourlyfitness.appTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HourlyFitness.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/HourlyFitness";
 			};
 			name = Release;
 		};
@@ -325,6 +549,15 @@
 			buildConfigurations = (
 				A10000102B00000100000001 /* Debug */,
 				A10000112B00000100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10005052B00000100000001 /* Build configuration list for PBXNativeTarget "HourlyFitnessTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10005062B00000100000001 /* Debug */,
+				A10005072B00000100000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
