@@ -79,7 +79,7 @@ struct DashboardView: View {
         }
 
         Task {
-            await healthKit.logMicroWorkout(exercise: exercise, reps: reps)
+            await healthKit.syncTodaysWorkout()
         }
 
         maybeRequestAppStoreReview()
@@ -503,6 +503,9 @@ struct DashboardView: View {
                             try? modelContext.save()
                             notifier.lastLoggedChangeToken = UUID()
                             notifier.updateTonightSummaryNotification()
+                            Task {
+                                await healthKit.syncTodaysWorkout()
+                            }
                         }
                     }
                 }

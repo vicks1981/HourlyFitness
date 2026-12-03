@@ -1,5 +1,6 @@
 import XCTest
 import SwiftData
+import HealthKit
 @testable import HourlyFitness
 
 final class HourlyFitnessTests: XCTestCase {
@@ -181,5 +182,73 @@ final class HourlyFitnessTests: XCTestCase {
         let fetched = try context.fetch(FetchDescriptor<WorkoutLog>())
         XCTAssertEqual(fetched.count, 2)
         XCTAssertEqual(fetched.reduce(0) { $0 + $1.reps }, 18)
+    }
+
+    // MARK: - HealthWorkoutCalculator Tests
+
+    func testDailyConsolidatedWorkoutComputesDurationCaloriesAndBreakdown() {
+        let day = makeDate(year: 2026, month: 12, day: 10, hour: 15)
+        let logs = [
+            WorkoutLog(exercise: "Pushups", reps: 10, timestamp: makeDate(year: 2026, month: 12, day: 10, hour: 9)),
+            WorkoutLog(exercise: "Squats", reps: 15, timestamp: makeDate(year: 2026, month: 12, day: 10, hour: 11)),
+            WorkoutLog(exercise: "Burpees", reps: 10, timestamp: makeDate(year: 2026, month: 12, day: 10, hour: 14)),
+            WorkoutLog(exercise: "Pushups", reps: 12, timestamp: makeDate(year: 2026, month: 12, day: 9, hour: 10)) // yesterday ignored
+        ]
+
+        let summary = HealthWorkoutCalculator.summarize(
+            logs: logs,
+            customExercises: [],
+            bodyMassKg: 80.0,
+            referenceDate: day,
+            calendar: fixedCalendar
+        )
+
+        XCTAssertNotNil(summary)
+        XCTAssertEqual(summary?.dayKey, "2026-12-10")
+        XCTAssertEqual(summary?.setCount, 3)
+        XCTAssertEqual(summary?.totalReps, 35)
+        XCTAssertEqual(summary?.durationMinutes, 3)
+        XCTAssertEqual(summary?.activityType, .functionalStrengthTraining)
+        XCTAssertEqual(summary?.breakdownText, "Squats: 15, Burpees: 10, Pushups: 10")
+        // (5.5 + 5.5 + 8.0) * 80 * (60/3600) = 19 * 80 / 60 = 25.33 -> 25.3 kcal
+        XCTAssertEqual(summary?.totalActiveKilocalories ?? 0, 25.3, accuracy: 0.1)
+    }
+
+    func testDailyConsolidatedWorkoutSelectsMixedCardioWhenCardioMajority() {
+        let day = makeDate(year: 2026, month: 12, day: 10, hour: 12)
+        let logs = [
+            WorkoutLog(exercise: "Burpees", reps: 10, timestamp: makeDate(year: 2026, month: 12, day: 10, hour: 9)),
+            WorkoutLog(exercise: "Jumping Jacks", reps: 30, timestamp: makeDate(year: 2026, month: 12, day: 10, hour: 10)),
+            WorkoutLog(exercise: "Pushups", reps: 10, timestamp: makeDate(year: 2026, month: 12, day: 10, hour: 11))
+        ]
+
+        let summary = HealthWorkoutCalculator.summarize(
+            logs: logs,
+            customExercises: [],
+            bodyMassKg: 75.0,
+            referenceDate: day,
+            calendar: fixedCalendar
+        )
+
+        XCTAssertEqual(summary?.activityType, .mixedCardio)
+        // 60s + 90s + 60s = 210s -> 4 min rounded
+        XCTAssertEqual(summary?.totalDurationSeconds, 210)
+    }
+
+    func testDailyConsolidatedWorkoutReturnsNilWhenNoLogsTodayAndClampsMidnight() {
+        let day = makeDate(year: 2026, month: 12, day: 10, hour: 0, minute: 0)
+        XCTAssertNil(HealthWorkoutCalculator.summarize(logs: [], referenceDate: day, calendar: fixedCalendar))
+
+        // Set logged 10 seconds after midnight must stay strictly inside Dec 10
+        let earlyLog = WorkoutLog(exercise: "Pushups", reps: 10, timestamp: day.addingTimeInterval(10))
+        let summary = HealthWorkoutCalculator.summarize(
+            logs: [earlyLog],
+            referenceDate: day,
+            calendar: fixedCalendar
+        )
+        XCTAssertNotNil(summary)
+        XCTAssertTrue(fixedCalendar.isDate(summary!.startDate, inSameDayAs: day))
+        XCTAssertTrue(fixedCalendar.isDate(summary!.endDate, inSameDayAs: day))
+        XCTAssertEqual(summary!.endDate.timeIntervalSince(summary!.startDate), 60, accuracy: 0.001)
     }
 }

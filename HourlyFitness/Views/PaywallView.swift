@@ -7,7 +7,7 @@ struct PaywallView: View {
 
     private let proFeatures: [(icon: String, title: String, subtitle: String)] = [
         ("plus.square.on.square", "Unlimited Custom Exercises", "Add Pull-ups, Planks (sec), Kettlebell Swings, or any movement."),
-        ("heart.fill", "Apple Health Sync", "Automatically log completed sets as indoor micro-workouts."),
+        ("heart.fill", "Apple Health Sync", "Sync a clean daily workout with active calories and exercise minutes."),
         ("calendar", "Workday & Custom Day Schedules", "Run prompts Monday–Friday only or pick exact active days."),
         ("square.and.arrow.up", "CSV History Export", "Export your complete set log anytime for personal analytics.")
     ]

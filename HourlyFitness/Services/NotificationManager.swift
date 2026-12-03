@@ -596,7 +596,7 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
                     try? context.save()
 
                     self.lastLoggedChangeToken = UUID()
-                    await HealthKitService.shared.logMicroWorkout(exercise: exercise, reps: reps)
+                    await HealthKitService.shared.syncTodaysWorkout()
                 }
 
                 if actionID == UNNotificationDefaultActionIdentifier {

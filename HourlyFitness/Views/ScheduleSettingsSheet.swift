@@ -28,6 +28,9 @@ struct ScheduleSettingsSheet: View {
                     Task {
                         let granted = await healthKit.requestAuthorization()
                         healthKit.isSyncEnabled = granted
+                        if granted {
+                            await healthKit.syncTodaysWorkout()
+                        }
                     }
                 } else {
                     healthKit.isSyncEnabled = false
@@ -165,6 +168,26 @@ struct ScheduleSettingsSheet: View {
                     }
                     .disabled(!healthKit.isHealthDataAvailable && store.isProUnlocked)
 
+                    if healthKit.isSyncEnabled && store.isProUnlocked {
+                        Button {
+                            Task {
+                                if healthKit.needsActiveEnergyPermission {
+                                    _ = await healthKit.requestAuthorization()
+                                }
+                                await healthKit.syncTodaysWorkout()
+                            }
+                        } label: {
+                            HStack {
+                                Label("Sync Today to Apple Health Now", systemImage: "arrow.triangle.2.circlepath.circle")
+                                Spacer()
+                                if healthKit.isSyncingNow {
+                                    ProgressView()
+                                }
+                            }
+                        }
+                        .disabled(healthKit.isSyncingNow)
+                    }
+
                     Button {
                         if store.isProUnlocked {
                             showingCustomExercises = true
@@ -191,8 +214,10 @@ struct ScheduleSettingsSheet: View {
                 } footer: {
                     if let err = healthKit.lastErrorMessage {
                         Text(err).foregroundStyle(.red)
+                    } else if let summary = healthKit.lastSyncSummary, healthKit.isSyncEnabled && store.isProUnlocked {
+                        Text("\(summary). Consolidates today's sets into one daily workout with active calories and exercise minutes.")
                     } else {
-                        Text("Logs completed sets as short indoor functional strength or cardio workouts in Apple Health.")
+                        Text("Consolidates today's completed sets into a single daily workout with active calories and exercise minutes in Apple Health.")
                     }
                 }
 

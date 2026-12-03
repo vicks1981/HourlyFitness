@@ -533,11 +533,11 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = HourlyFitness/HourlyFitness.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "HourlyFitness reads workout access status when Apple Health sync is enabled.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "HourlyFitness logs your completed micro-workout sets to Apple Health when enabled.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "HourlyFitness optionally reads your body weight to estimate active calories and updates its own daily consolidated workout in Apple Health.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "HourlyFitness logs your daily consolidated hourly workouts and estimated active calories to Apple Health when enabled.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -563,11 +563,11 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = HourlyFitness/HourlyFitness.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "HourlyFitness reads workout access status when Apple Health sync is enabled.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "HourlyFitness logs your completed micro-workout sets to Apple Health when enabled.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "HourlyFitness optionally reads your body weight to estimate active calories and updates its own daily consolidated workout in Apple Health.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "HourlyFitness logs your daily consolidated hourly workouts and estimated active calories to Apple Health when enabled.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -591,7 +591,7 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = HourlyFitnessWidget/HourlyFitnessWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HourlyFitnessWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = HourlyFitness;
@@ -618,7 +618,7 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = HourlyFitnessWidget/HourlyFitnessWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HourlyFitnessWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = HourlyFitness;
@@ -644,7 +644,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.2;
@@ -662,7 +662,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.2;
