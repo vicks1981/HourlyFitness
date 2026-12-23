@@ -1,10 +1,14 @@
 # HourlyFitness
 
+[![Download on the App Store](https://img.shields.io/badge/App%20Store-Live%20on%20iOS-0D96F6?style=flat-square&logo=apple&logoColor=white)](https://apps.apple.com/us/app/hourlyfitness-micro-workouts/id6842012097)
 [![Platform: iOS 17+](https://img.shields.io/badge/Platform-iOS%2017%2B%20%7C%20Apple%20Watch%20Actions-000000?style=flat-square&logo=apple&logoColor=white)](#requirements)
 [![SwiftUI & SwiftData](https://img.shields.io/badge/Stack-SwiftUI%20%7C%20SwiftData%20%7C%20HealthKit%20%7C%20StoreKit%202-F05138?style=flat-square&logo=swift&logoColor=white)](#features)
+[![Android Companion](https://img.shields.io/badge/Android-Kotlin%20%2B%20Compose-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/vicks1981/HourlyFitness-Android)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
-An iOS 17+ **SwiftUI & SwiftData** micro-workout app that turns desk work into steady daily movement—scheduling randomized hourly prompts with interactive **Apple Watch & iPhone notification actions** (`Done` and `Roll Again`), custom exercises, workday schedules, optional Apple Health sync, streak tracking, and a Swift Charts dashboard.
+> **Now live on the App Store:** [Download HourlyFitness: Micro Workouts for iPhone](https://apps.apple.com/us/app/hourlyfitness-micro-workouts/id6842012097) · Also available as a native [Android companion (Kotlin & Jetpack Compose)](https://github.com/vicks1981/HourlyFitness-Android).
+
+An iOS 17+ **SwiftUI & SwiftData** micro-workout app that turns desk work into steady daily movement—scheduling randomized hourly prompts with interactive **Apple Watch & iPhone notification actions** (`Done` and `Roll Again`), Home & Lock Screen widgets, custom exercises, workday schedules, consolidated daily Apple Health sync, streak tracking, and a Swift Charts dashboard.
 
 <p align="center">
   <img src="docs/hero.jpg" alt="HourlyFitness iOS and Apple Watch micro-workout overview" width="760" />
@@ -45,7 +49,7 @@ flowchart LR
 - **Pro Customization & Integrations (StoreKit 2):**
   - **Unlimited Custom Exercises** (reps or seconds, custom SF Symbol icon & color).
   - **Active Days of Week** (Mon–Fri workday schedule or custom days).
-  - **Optional Apple Health (`HealthKit`) Sync** logging indoor functional strength / cardio micro-workouts.
+  - **Optional Apple Health (`HealthKit`) Sync** consolidating the day's completed sets into one clean daily workout with MET-based active calories and exercise minutes (contributing to Move & Exercise rings with zero feed clutter).
   - **RFC-4180 CSV History Export**.
 - **Swift Charts Dashboard, Streaks & Nightly Summary:** Filter by **Today**, **This Week**, or **This Month**, switch between **By Exercise** and **Daily Trend** charts, track daily goals & streaks, and receive a live-updated 8:30 PM wrap-up.
 
