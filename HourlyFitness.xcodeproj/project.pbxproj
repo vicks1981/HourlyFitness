@@ -25,6 +25,7 @@
 		A100010F2B00000100000001 /* CustomExercisesSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100020F2B00000100000001 /* CustomExercisesSheet.swift */; };
 		A10001102B00000100000001 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10002102B00000100000001 /* OnboardingView.swift */; };
 		A10001112B00000100000001 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10002112B00000100000001 /* PaywallView.swift */; };
+		A10001252B00000100000001 /* ShareSummarySheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10002252B00000100000001 /* ShareSummarySheet.swift */; };
 		A10001122B00000100000001 /* HourlyFitnessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10002142B00000100000001 /* HourlyFitnessTests.swift */; };
 		A10006012B00000100000001 /* HourlyFitnessWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10006112B00000100000001 /* HourlyFitnessWidget.swift */; };
 		A10006022B00000100000001 /* HourlyFitnessWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A10006142B00000100000001 /* HourlyFitnessWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -81,6 +82,7 @@
 		A100020F2B00000100000001 /* CustomExercisesSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomExercisesSheet.swift; sourceTree = "<group>"; };
 		A10002102B00000100000001 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		A10002112B00000100000001 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		A10002252B00000100000001 /* ShareSummarySheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSummarySheet.swift; sourceTree = "<group>"; };
 		A10002122B00000100000001 /* HourlyFitness.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HourlyFitness.entitlements; sourceTree = "<group>"; };
 		A10002132B00000100000001 /* HourlyFitness.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = HourlyFitness.storekit; sourceTree = "<group>"; };
 		A10002142B00000100000001 /* HourlyFitnessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HourlyFitnessTests.swift; sourceTree = "<group>"; };
@@ -181,6 +183,7 @@
 				A100020F2B00000100000001 /* CustomExercisesSheet.swift */,
 				A10002102B00000100000001 /* OnboardingView.swift */,
 				A10002112B00000100000001 /* PaywallView.swift */,
+				A10002252B00000100000001 /* ShareSummarySheet.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -367,6 +370,7 @@
 				A100010F2B00000100000001 /* CustomExercisesSheet.swift in Sources */,
 				A10001102B00000100000001 /* OnboardingView.swift in Sources */,
 				A10001112B00000100000001 /* PaywallView.swift in Sources */,
+				A10001252B00000100000001 /* ShareSummarySheet.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -533,7 +537,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = HourlyFitness/HourlyFitness.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "HourlyFitness optionally reads your body weight to estimate active calories and updates its own daily consolidated workout in Apple Health.";
@@ -546,7 +550,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hourlyfitness.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -563,7 +567,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = HourlyFitness/HourlyFitness.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "HourlyFitness optionally reads your body weight to estimate active calories and updates its own daily consolidated workout in Apple Health.";
@@ -576,7 +580,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hourlyfitness.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -591,7 +595,7 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = HourlyFitnessWidget/HourlyFitnessWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HourlyFitnessWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = HourlyFitness;
@@ -602,7 +606,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hourlyfitness.app.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -618,7 +622,7 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = HourlyFitnessWidget/HourlyFitnessWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HourlyFitnessWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = HourlyFitness;
@@ -629,7 +633,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hourlyfitness.app.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -644,10 +648,10 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hourlyfitness.appTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -662,10 +666,10 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hourlyfitness.appTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;

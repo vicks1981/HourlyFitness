@@ -18,6 +18,7 @@ struct DashboardView: View {
     @State private var showingSettingsSheet = false
     @State private var showingCustomExercisesSheet = false
     @State private var showingPaywall = false
+    @State private var showingShareSheet = false
     @State private var customExercise = "Pushups"
     @State private var customReps = 10
 
@@ -61,6 +62,22 @@ struct DashboardView: View {
 
     private var csvExportDocument: String {
         StreakCalculator.generateCSV(logs: allLogs)
+    }
+
+    private var shareExerciseStats: [ShareExerciseStat] {
+        notifier.exercises.compactMap { exercise in
+            let reps = totalReps(for: exercise)
+            guard reps > 0 else { return nil }
+            return ShareExerciseStat(
+                id: exercise,
+                name: exercise,
+                reps: reps,
+                icon: ExerciseCatalog.icon(for: exercise, customExercises: notifier.customExercises),
+                color: ExerciseCatalog.color(for: exercise, customExercises: notifier.customExercises),
+                unitLabel: ExerciseCatalog.unitLabel(for: exercise, customExercises: notifier.customExercises)
+            )
+        }
+        .sorted { $0.reps > $1.reps }
     }
 
     private func logManualSet(exercise: String, reps: Int) {
@@ -159,6 +176,20 @@ struct DashboardView: View {
                                 total: Double(max(1, notifier.dailyGoalReps))
                             )
                             .tint(todaysTotalReps >= notifier.dailyGoalReps ? .green : .blue)
+
+                            if todaysTotalReps >= notifier.dailyGoalReps {
+                                Button {
+                                    showingShareSheet = true
+                                } label: {
+                                    Label("Goal Met! Share Today's Win", systemImage: "square.and.arrow.up")
+                                        .font(.caption.bold())
+                                        .frame(maxWidth: .infinity)
+                                        .padding(.vertical, 6)
+                                }
+                                .buttonStyle(.borderedProminent)
+                                .tint(.green)
+                                .padding(.top, 2)
+                            }
                         }
                         .padding(12)
                         .background(Color(.secondarySystemGroupedBackground))
@@ -522,7 +553,14 @@ struct DashboardView: View {
                         }
                     }
                 }
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button {
+                        showingShareSheet = true
+                    } label: {
+                        Image(systemName: "square.and.arrow.up")
+                    }
+                    .accessibilityLabel("Share Progress Card")
+
                     Button {
                         showingSettingsSheet = true
                     } label: {
@@ -559,6 +597,16 @@ struct DashboardView: View {
             }
             .sheet(isPresented: $showingPaywall) {
                 PaywallView()
+            }
+            .sheet(isPresented: $showingShareSheet) {
+                ShareSummarySheet(
+                    timeframe: notifier.selectedTab,
+                    totalReps: timeframeTotalReps,
+                    setCount: filteredLogs.count,
+                    dailyGoal: notifier.dailyGoalReps,
+                    streakDays: activeDayStreak,
+                    breakdown: shareExerciseStats
+                )
             }
         }
     }
